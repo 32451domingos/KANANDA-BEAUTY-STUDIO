@@ -26,6 +26,7 @@ html { scroll-behavior: smooth; }
 
 body { background: var(--fundo); color: var(--texto); font-family: 'DM Sans', sans-serif; }
 img { display: block; max-width: 100%; }
+img { background: var(--claro); color: transparent; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--escuro); outline-offset: 4px; }
 
@@ -51,7 +52,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
 
 .hero {
     position: relative;
-    height: calc(100vh - 95px); height: calc(100svh - 95px); min-height: 520px;
+    min-height: calc(100vh - 95px); min-height: calc(100svh - 95px);
     display: grid; grid-template-columns: 1fr 1fr;
     align-items: center; padding: 40px 9% 70px; gap: 50px;
 }
@@ -60,7 +61,7 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
 
 .hero h1 {
     font-family: 'Italiana', serif; font-weight: 400;
-    font-size: clamp(55px, 6vw, 88px); line-height: 1.05; margin: 30px 0;
+    font-size: clamp(44px, min(6vw, 9vh), 88px); line-height: 1.05; margin: 30px 0;
 }
 .hero p { font-size: 15px; line-height: 1.9; max-width: 400px; opacity: .85; margin-bottom: 35px; }
 
@@ -71,10 +72,10 @@ nav a:hover::after, nav a:focus-visible::after { width: 100%; }
 }
 .botao:hover { background: var(--texto); color: var(--marfim); }
 
-.hero-image { height: 100%; max-height: 560px; min-height: 280px; position: relative; }
+.hero-image { height: 480px; height: min(560px, calc(100svh - 205px)); min-height: 280px; position: relative; }
 .hero-image img { width: 100%; height: 100%; object-fit: cover; }
 .hero-image::after {
-    content: "K.B. — ESTD 2025"; position: absolute;
+    content: "K.B. — DESDE 2025"; position: absolute;
     bottom: -30px; right: 0; font-size: 11px; letter-spacing: 3px;
 }
 
@@ -127,6 +128,18 @@ footer .logo { font-size: 50px; }
 .reveal { opacity: 0; transform: translateY(25px); transition: .8s ease; }
 .reveal.visivel { opacity: 1; transform: translateY(0); }
 
+/* ---- Acabamento visual ---- */
+::selection { background: var(--escuro); color: var(--marfim); }
+.hero-image { box-shadow: 14px 14px 0 var(--claro); }
+.botao::after { content: "→"; display: inline-block; margin-left: 12px; transition: transform .3s; }
+.botao:hover::after { transform: translateX(5px); }
+.titulo h2::after { content: ""; display: block; width: 40px; height: 1px; background: var(--texto); opacity: .5; margin: 24px auto 0; }
+.servico { transition: background .3s; }
+.servico:hover { background: var(--claro); }
+.servico:hover .numero { opacity: 1; }
+.galeria img { transition: transform .6s ease, filter .5s; }
+.galeria img:hover { transform: scale(1.02); }
+.contactos { background: radial-gradient(circle at 50% 0, var(--marfim), var(--claro) 70%); }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
@@ -186,6 +199,7 @@ footer .logo { font-size: 50px; }
         <a href="#trabalhos">Trabalhos</a>
         <a href="#sobre">Sobre</a>
         <a href="#contactos">Contactos</a>
+        <a href="conta/">Entrar</a>
     </nav>
 </header>
 
@@ -193,13 +207,13 @@ footer .logo { font-size: 50px; }
 
 <div class="hero" id="inicio">
     <div class="hero-info reveal">
-        <span class="eyebrow">KANANDA BEAUTY STUDIO · ESTD 2025</span>
+        <span class="eyebrow">KANANDA BEAUTY STUDIO · DESDE 2025</span>
 
-        <h1>Beauty is in the details.</h1>
+        <h1>A beleza está nos detalhes.</h1>
 
         <p>
-            Driven by quality. Chosen by those who know
-            the difference. Um espaço onde a beleza,
+            Guiado pela qualidade. Escolhido por quem
+            sabe a diferença. Um espaço onde a beleza,
             a qualidade e o cuidado se encontram.
         </p>
 
@@ -207,15 +221,15 @@ footer .logo { font-size: 50px; }
     </div>
 
     <div class="hero-image reveal">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85" alt="Manicure" width="1000" height="530" decoding="async">
+        <img src="imagens/ombre-branco.jpg" alt="Unhas amendoadas com degradê branco e rosa" width="787" height="1400" style="object-position: 50% 40%" decoding="async">
     </div>
 
-    <div class="indicador" aria-hidden="true">SCROLL TO DISCOVER ↓</div>
+    <div class="indicador" aria-hidden="true">DESLIZA PARA DESCOBRIR ↓</div>
 </div>
 
 <section class="servicos" id="servicos">
     <div class="titulo reveal">
-        <small>WHAT WE OFFER</small>
+        <small>O QUE OFERECEMOS</small>
         <h2>Os nossos serviços</h2>
     </div>
 
@@ -242,26 +256,24 @@ footer .logo { font-size: 50px; }
 
 <section class="trabalhos" id="trabalhos">
     <div class="titulo reveal">
-        <small>THE ART OF BEAUTY</small>
+        <small>A ARTE DA BELEZA</small>
         <h2>O nosso trabalho</h2>
     </div>
 
     <div class="galeria reveal">
-        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Trabalho de unhas" width="700" height="390" loading="lazy" decoding="async">
-        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Manicure" width="700" height="450" loading="lazy" decoding="async">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Nail art" width="700" height="390" loading="lazy" decoding="async">
+        <img src="imagens/vermelho-amendoa.jpg" alt="Unhas amendoadas em gel vermelho" width="787" height="1400" style="object-position: 50% 45%" loading="lazy" decoding="async">
+        <img src="imagens/roxo-cat-eye.jpg" alt="Unha amendoada com efeito cat eye roxo" width="1000" height="986" style="object-position: 50% 50%" loading="lazy" decoding="async">
+        <img src="imagens/preto-brilho.jpg" alt="Unhas amendoadas em gel preto brilhante" width="1000" height="995" style="object-position: 50% 50%" loading="lazy" decoding="async">
     </div>
 </section>
 
 <section class="sobre" id="sobre">
-    <img class="reveal"
-         src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85"
-         alt="Detalhes de manicure" width="1000" height="520" loading="lazy" decoding="async">
+    <img class="reveal" src="imagens/perola-natural.jpg" alt="Unhas curtas em tom nude pérola" width="787" height="1400" style="object-position: 50% 72%" loading="lazy" decoding="async">
 
     <div class="reveal">
-        <small class="eyebrow">OUR PHILOSOPHY</small>
+        <small class="eyebrow">A NOSSA FILOSOFIA</small>
 
-        <h2>Quality is never an accident.</h2>
+        <h2>A qualidade nunca é por acaso.</h2>
 
         <p>
             No Kananda Beauty Studio, acreditamos que
@@ -280,7 +292,7 @@ footer .logo { font-size: 50px; }
 </section>
 
 <section class="contactos" id="contactos">
-    <small class="eyebrow">YOUR MOMENT STARTS HERE</small>
+    <small class="eyebrow">O TEU MOMENTO COMEÇA AQUI</small>
 
     <h2>Um momento para ti.</h2>
 
@@ -290,7 +302,7 @@ footer .logo { font-size: 50px; }
     </p>
 
     <!-- TROCAR 351000000000 pelo número real da Rayra (351 + 9 dígitos, sem espaços) -->
-    <a href="https://wa.me/351916646576"
+    <a href="https://wa.me/351000000000" id="whatsapp"
        target="_blank" rel="noopener noreferrer" class="botao">
         MARCAR PELO WHATSAPP
     </a>
@@ -305,12 +317,12 @@ footer .logo { font-size: 50px; }
             <span class="logo-text">KANANDA BEAUTY STUDIO</span>
         </div>
 
-        <p class="eyebrow">DRIVEN BY QUALITY.</p>
+        <p class="eyebrow">GUIADO PELA QUALIDADE.<br><br>Feito por Domyrodry</p>
     </div>
 
     <div class="footer-bottom">
         <span>© 2026 KANANDA BEAUTY STUDIO</span>
-        <span>ESTD 2025 · ALL RIGHTS RESERVED</span>
+        <span>DESDE 2025 · TODOS OS DIREITOS RESERVADOS</span>
     </div>
 </footer>
 
@@ -350,6 +362,19 @@ if ("IntersectionObserver" in window) {
 } else {
     elementos.forEach(el => el.classList.add("visivel"));
 }
+</script>
+
+<script>
+// O número de WhatsApp vem das Definições do painel (a Rayra pode mudá-lo sem mexer no site)
+fetch("https://ivzmatbvwmeyiqfalfqu.supabase.co/rest/v1/definicoes?chave=eq.whatsapp&select=valor", {
+    headers: { apikey: "sb_publishable_qK5guoFCSH6Ecw1sX3wJ-Q_aRG08JFp" }
+})
+    .then(r => r.ok ? r.json() : [])
+    .then(l => {
+        const n = l[0] && String(l[0].valor).replace(/\D/g, "");
+        if (n && n.length >= 9 && !/^3510+$/.test(n)) document.getElementById("whatsapp").href = "https://wa.me/" + n;
+    })
+    .catch(() => {});
 </script>
 
 </body>

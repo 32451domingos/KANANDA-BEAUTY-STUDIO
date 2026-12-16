@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CEC4B8">
+<title>A minha conta · Kananda Beauty Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #CEC4B8; --claro: #EAE4DA; --marfim: #F4F0E9;
+    --texto: #55504B; --escuro: #37332F; --linha: rgba(85,80,75,.25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--fundo); color: var(--texto); font-family: 'DM Sans', sans-serif; min-height: 100vh; min-height: 100svh; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--escuro); outline-offset: 3px; }
+::selection { background: var(--escuro); color: var(--marfim); }
+@keyframes sobe { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 22px 6%; border-bottom: 1px solid var(--linha); }
+.logo { font-family: 'Italiana', serif; font-size: 40px; letter-spacing: -5px; text-decoration: none; }
+.logo span { display: block; font-family: 'DM Sans', sans-serif; font-size: 8px; letter-spacing: 3px; margin-top: -3px; text-align: center; }
+.link { background: none; border: 0; font: inherit; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; color: inherit; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+main { max-width: 560px; margin: 0 auto; padding: 50px 6% 90px; }
+main.larga { max-width: 760px; }
+h2, h3 { font-family: 'Italiana', serif; font-weight: 400; }
+h2 { font-size: 44px; margin-bottom: 10px; }
+.sub { font-size: 14px; line-height: 1.8; opacity: .85; margin-bottom: 28px; }
+.caixa { background: var(--marfim); padding: 38px; animation: sobe .5s ease both; }
+
+.sw { display: flex; gap: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--linha); }
+.sw button { background: none; border: 0; font: inherit; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 0 0 12px; cursor: pointer; color: var(--texto); opacity: .55; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sw button.ativa { opacity: 1; border-bottom-color: var(--escuro); }
+.sw .n { display: inline-block; background: var(--escuro); color: var(--marfim); border-radius: 99px; font-size: 10px; padding: 1px 7px; margin-left: 6px; letter-spacing: 0; }
+
+label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.campo { margin-bottom: 26px; }
+input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--texto); padding: 10px 0; font: inherit; font-size: 16px; color: var(--escuro); }
+input:focus { outline: none; border-bottom-color: var(--escuro); box-shadow: 0 1px 0 var(--escuro); }
+.botao { display: inline-block; width: 100%; text-align: center; text-decoration: none; cursor: pointer; border: 1px solid var(--escuro); background: var(--escuro); color: var(--marfim); padding: 17px 28px; font: inherit; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; transition: .3s; }
+.botao:hover { background: transparent; color: var(--escuro); }
+.botao.vazio { background: transparent; color: var(--escuro); }
+.botao.vazio:hover { background: var(--escuro); color: var(--marfim); }
+.botao:disabled { opacity: .5; cursor: wait; }
+.aviso { font-size: 13px; line-height: 1.7; margin-top: 18px; min-height: 20px; }
+.aviso.ok { color: #3f5233; }
+.extra { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--linha); font-size: 13px; line-height: 2; display: flex; flex-direction: column; align-items: flex-start; }
+.extra .link { font-size: 13px; letter-spacing: 0; text-transform: none; text-decoration: underline; }
+
+/* cartão */
+.cartao { background: var(--marfim); padding: 34px; margin-bottom: 20px; animation: sobe .5s ease both; }
+.cartao small { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: .8; }
+.cartao h3 { font-size: 34px; margin: 12px 0 4px; }
+.cartao p { font-size: 14px; line-height: 1.8; margin-top: 8px; }
+.cartao.destaque { background: var(--escuro); color: var(--marfim); }
+.selos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 22px 0 6px; }
+.selo { aspect-ratio: 1; border: 1px solid var(--texto); border-radius: 50%; display: grid; place-items: center; font-family: 'Italiana', serif; font-size: 20px; opacity: .55; }
+.selo.cheio { background: var(--escuro); color: var(--marfim); border-color: var(--escuro); opacity: 1; }
+.acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+.acoes .botao { padding: 16px 12px; }
+
+.item { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linha); font-size: 14px; line-height: 1.6; }
+.item small { display: block; opacity: .75; font-size: 12px; }
+.item .dir { text-align: right; white-space: nowrap; }
+.tag { font-size: 11px; padding: 3px 10px; border: 1px solid var(--linha); border-radius: 99px; background: var(--claro); white-space: nowrap; }
+.t-ok { background: #dfe6d8; border-color: #b9c7ad; color: #3f5233; }
+.t-rec { background: #f1e3c3; border-color: #dcc58f; color: #6b5420; }
+.t-no { background: #ecd9d6; border-color: #d3b0aa; color: #7a2e2e; }
+.sec { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 34px 0 6px; }
+.nova { font-weight: 600; }
+.nova::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--escuro); margin-right: 8px; }
+.erro { background: #7a2e2e; color: #fff; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
+.vazio-txt { font-size: 14px; opacity: .75; padding: 16px 0; }
+
+dialog { margin: auto; border: 0; background: var(--marfim); color: var(--texto); padding: 34px; width: min(560px, 92vw); max-height: 88vh; overflow: auto; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+dialog::backdrop { background: rgba(55,51,47,.6); backdrop-filter: blur(3px); }
+dialog h3 { font-size: 34px; margin-bottom: 16px; }
+dialog ul { padding-left: 20px; font-size: 14px; line-height: 1.9; }
+dialog li { margin-bottom: 6px; }
+dialog .botao { margin-top: 20px; }
+
+@media (max-width: 600px) { .caixa { padding: 28px 22px; } .cartao { padding: 26px 22px; } h2 { font-size: 38px; } }
+@media (prefers-reduced-motion: reduce) { .caixa, .cartao { animation: none; } }
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <a href="../" class="logo" aria-label="Kananda Beauty Studio, página inicial">KB.<span>KANANDA BEAUTY STUDIO</span></a>
+    <button class="link" id="btn-sair" hidden>Sair</button>
+</header>
+
+<main id="principal">
+
+    <!-- Entrar / Criar conta -->
+    <section id="v-entrar">
+        <div class="caixa">
+            <div class="sw" role="tablist">
+                <button class="ativa" id="t-entrar" role="tab">Entrar</button>
+                <button id="t-criar" role="tab">Criar conta</button>
+            </div>
+
+            <form id="f-entrar" novalidate>
+                <h2>Bem-vinda</h2>
+                <p class="sub">Entra para ver o teu cartão de selos e as tuas visitas.</p>
+                <div class="campo"><label for="e-email">Email</label><input type="email" id="e-email" autocomplete="username"></div>
+                <div class="campo"><label for="e-senha">Palavra-passe</label><input type="password" id="e-senha" autocomplete="current-password"></div>
+                <button type="submit" class="botao">Entrar</button>
+                <p class="aviso" id="e-msg" role="status"></p>
+                <div class="extra">
+                    <button type="button" class="link" id="ir-recuperar">Esqueci-me da palavra-passe</button>
+                </div>
+            </form>
+
+            <form id="f-criar" hidden novalidate>
+                <h2>Criar conta</h2>
+                <p class="sub">Cria a tua conta para acompanhares os teus selos e a tua recompensa.</p>
+                <div class="campo"><label for="c-nome">Nome</label><input type="text" id="c-nome" autocomplete="name"></div>
+                <div class="campo"><label for="c-email">Email</label><input type="email" id="c-email" autocomplete="email"></div>
+                <div class="campo"><label for="c-senha">Palavra-passe (mínimo 6 caracteres)</label><input type="password" id="c-senha" autocomplete="new-password"></div>
+                <button type="submit" class="botao">Criar conta</button>
+                <p class="aviso" id="c-msg" role="status"></p>
+            </form>
+
+            <div class="extra">
+                Precisas de ajuda? <a class="wa" data-msg="Olá! Preciso de ajuda com a minha conta." href="#" target="_blank" rel="noopener noreferrer">Fala com a Rayra pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recuperar palavra-passe -->
+    <section id="v-recuperar" hidden>
+        <div class="caixa">
+            <h2>Recuperar palavra-passe</h2>
+            <p class="sub">Indica o teu email e enviamos-te um link para escolheres uma palavra-passe nova.</p>
+            <form id="f-recuperar" novalidate>
+                <div class="campo"><label for="r-email">Email</label><input type="email" id="r-email" autocomplete="email"></div>
+                <button type="submit" class="botao">Enviar link</button>
+                <p class="aviso" id="r-msg" role="status"></p>
+            </form>
+            <div class="extra">
+                <button type="button" class="link" id="voltar-entrar">← Voltar a entrar</button>
+                <span>Não recebeste o email? <a class="wa" data-msg="Olá! Preciso de ajuda para recuperar a minha palavra-passe." href="#" target="_blank" rel="noopener noreferrer">Pede ajuda à Rayra pelo WhatsApp</a></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova palavra-passe (depois do link do email) -->
+    <section id="v-nova" hidden>
+        <div class="caixa">
+            <h2>Nova palavra-passe</h2>
+            <p class="sub">Escolhe a tua nova palavra-passe.</p>
+            <form id="f-nova" novalidate>
+                <div class="campo"><label for="n-senha">Nova palavra-passe (mínimo 6 caracteres)</label><input type="password" id="n-senha" autocomplete="new-password"></div>
+                <button type="submit" class="botao">Guardar</button>
+                <p class="aviso" id="n-msg" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- A minha conta -->
+    <section id="v-conta" hidden>
+        <div class="erro" id="c-erro" role="alert" hidden></div>
+        <h2 id="ola">Olá</h2>
+        <p class="sub">O teu cartão de fidelização.</p>
+
+        <div class="cartao" id="cartao"></div>
+
+        <div class="acoes">
+            <a class="botao wa" data-msg="Olá! Gostava de marcar uma visita." href="#" target="_blank" rel="noopener noreferrer">Marcar pelo WhatsApp</a>
+            <button class="botao vazio" id="como">Como funciona?</button>
+        </div>
+
+        <div class="sw" role="tablist">
+            <button class="ativa" data-t="historico" role="tab">Histórico</button>
+            <button data-t="avisos" role="tab">Notificações<span class="n" id="badge" hidden></span></button>
+        </div>
+
+        <div id="t-historico">
+            <h3 class="sec">Visitas</h3><div id="l-visitas"></div>
+            <h3 class="sec">Recompensas</h3><div id="l-recompensas"></div>
+        </div>
+        <div id="t-avisos" hidden><div id="l-avisos"></div></div>
+    </section>
+</main>
+
+<dialog id="regras"></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://ivzmatbvwmeyiqfalfqu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qK5guoFCSH6Ecw1sX3wJ-Q_aRG08JFp"; // chave pública, pode ficar no site
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => Number(n || 0).toLocaleString("pt-PT", { style: "currency", currency: "EUR" });
+const dia = d => new Date(String(d).length === 10 ? d + "T12:00:00" : d).toLocaleDateString("pt-PT");
+const hoje = () => new Date().toLocaleDateString("sv-SE");
+const msg = (id, texto, ok) => { const e = $(id); e.textContent = texto || ""; e.className = "aviso" + (ok ? " ok" : ""); };
+
+const VISTAS = ["entrar", "recuperar", "nova", "conta"];
+function vista(v) {
+    VISTAS.forEach(x => $("v-" + x).hidden = x !== v);
+    $("btn-sair").hidden = v !== "conta";
+    $("principal").classList.toggle("larga", v === "conta");
+    window.scrollTo(0, 0);
+}
+
+/* ---------- Definições públicas (WhatsApp e regras) ---------- */
+let defs = {}, meta = 10, naoLidas = 0;
+async function lerDefs() {
+    const { data } = await db.from("definicoes").select("chave, valor");
+    defs = Object.fromEntries((data || []).map(x => [x.chave, x.valor]));
+    meta = Number(defs.selos_para_recompensa) || 10;
+    const n = String(defs.whatsapp || "").replace(/\D/g, "");
+    const ok = n.length >= 9 && !/^3510+$/.test(n);
+    document.querySelectorAll(".wa").forEach(a => {
+        if (ok) a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(a.dataset.msg);
+        else a.hidden = true;
+    });
+}
+
+/* ---------- Entrar / Criar / Recuperar ---------- */
+function separador(entrar) {
+    $("f-entrar").hidden = !entrar; $("f-criar").hidden = entrar;
+    $("t-entrar").classList.toggle("ativa", entrar); $("t-criar").classList.toggle("ativa", !entrar);
+}
+$("t-entrar").onclick = () => separador(true);
+$("t-criar").onclick = () => separador(false);
+$("ir-recuperar").onclick = () => { msg("r-msg", ""); vista("recuperar"); };
+$("voltar-entrar").onclick = () => vista("entrar");
+
+$("f-entrar").addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = e.target.querySelector("button[type=submit]");
+    msg("e-msg", "");
+    if (!$("e-email").value.trim() || !$("e-senha").value) { msg("e-msg", "Preenche o email e a palavra-passe."); return; }
+    b.disabled = true;
+    const { error } = await db.auth.signInWithPassword({ email: $("e-email").value.trim(), password: $("e-senha").value });
+    b.disabled = false;
+    if (error) {
+        msg("e-msg", /confirm/i.test(error.message) ? "Confirma primeiro o teu email (vê a caixa de entrada e o spam)." : "Email ou palavra-passe incorretos.");
+        return;
+    }
+    $("e-senha").value = "";
+    verificar();
+});
+
+$("f-criar").addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = e.target.querySelector("button[type=submit]");
+    const nome = $("c-nome").value.trim(), email = $("c-email").value.trim(), senha = $("c-senha").value;
+    msg("c-msg", "");
+    if (!nome || !email) { msg("c-msg", "Preenche o nome e o email."); return; }
+    if (senha.length < 6) { msg("c-msg", "A palavra-passe precisa de pelo menos 6 caracteres."); return; }
+    b.disabled = true;
+    const { data, error } = await db.auth.signUp({
+        email, password: senha,
+        options: { data: { nome }, emailRedirectTo: location.origin + location.pathname }
+    });
+    b.disabled = false;
+    if (error || !data.user || (data.user.identities && data.user.identities.length === 0)) {
+        msg("c-msg", !error || /registered|exists/i.test(error.message) ? "Já existe uma conta com este email." :
+            /rate/i.test(error.message) ? "Foram feitas demasiadas tentativas. Tenta de novo daqui a pouco." : error.message);
+        return;
+    }
+    if (data.session) { verificar(); return; }
+    e.target.reset(); separador(true);
+    msg("e-msg", "Conta criada! Enviámos-te um email para confirmares o endereço. Depois é só entrar.", true);
+});
+
+$("f-recuperar").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("r-email").value.trim();
+    msg("r-msg", "");
+    if (!email) { msg("r-msg", "Indica o teu email."); return; }
+    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    if (error) { msg("r-msg", /rate/i.test(error.message) ? "Foram feitos demasiados pedidos. Tenta de novo daqui a pouco." : error.message); return; }
+    msg("r-msg", "Se este email tiver conta, vais receber um link dentro de instantes.", true);
+});
+
+let emRecuperacao = location.hash.includes("type=recovery");
+db.auth.onAuthStateChange(evento => {
+    if (evento === "PASSWORD_RECOVERY") { emRecuperacao = true; setTimeout(() => vista("nova"), 0); }
+});
+
+$("f-nova").addEventListener("submit", async e => {
+    e.preventDefault();
+    msg("n-msg", "");
+    if ($("n-senha").value.length < 6) { msg("n-msg", "A palavra-passe precisa de pelo menos 6 caracteres."); return; }
+    const { error } = await db.auth.updateUser({ password: $("n-senha").value });
+    if (error) { msg("n-msg", error.message); return; }
+    emRecuperacao = false;
+    history.replaceState(null, "", location.pathname);
+    verificar();
+});
+
+$("btn-sair").onclick = async () => { await db.auth.signOut(); vista("entrar"); };
+
+/* ---------- Verificar a conta ---------- */
+async function verificar() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) { vista("entrar"); return; }
+    if (emRecuperacao) { vista("nova"); return; }
+
+    const { data: p, error } = await db.from("profiles").select("nome, role, desativada").eq("id", session.user.id).single();
+    const recusar = async t => { await db.auth.signOut(); vista("entrar"); separador(true); msg("e-msg", t); };
+    if (error || !p) return recusar("Não foi possível abrir a conta. Tenta de novo.");
+    if (p.desativada) return recusar("Esta conta foi desativada. Fala com a Rayra pelo WhatsApp.");
+    if (p.role !== "cliente") return recusar("Esta conta é de administração. Entra em /admin.");
+
+    $("ola").textContent = "Olá, " + p.nome;
+    vista("conta");
+    carregarConta();
+}
+
+/* ---------- A minha conta ---------- */
+async function carregarConta() {
+    $("c-erro").hidden = true;
+    const [cart, vis, rec, av] = await Promise.all([
+        db.from("meu_cartao").select("*").maybeSingle(),
+        db.from("atendimentos").select("data_hora, preco_total, gratuito, selo_atribuido, anulado, origem, atendimento_servicos(nome)").order("data_hora", { ascending: false }).limit(50),
+        db.from("recompensas").select("estado, desbloqueada_em, valido_de, valido_ate, utilizada_em").order("desbloqueada_em", { ascending: false }),
+        db.from("notificacoes").select("id, titulo, mensagem, lida, criado_em").order("criado_em", { ascending: false }).limit(30)
+    ]);
+    const falha = [cart, vis, rec, av].find(r => r.error);
+    if (falha) { $("c-erro").textContent = "Não foi possível carregar tudo: " + falha.error.message; $("c-erro").hidden = false; }
+    renderCartao(cart.data);
+    renderHistorico(vis.data || [], rec.data || []);
+    renderAvisos(av.data || []);
+}
+
+function renderCartao(c) {
+    const el = $("cartao");
+    if (!c) { el.className = "cartao"; el.innerHTML = "<small>Cartão de fidelização</small><p>Ainda não há dados no teu cartão.</p>"; return; }
+    const valida = c.recompensa_id && c.recompensa_valida_ate >= hoje();
+    if (valida) {
+        el.className = "cartao destaque";
+        el.innerHTML = `<small>Recompensa desbloqueada</small><h3>Manutenção normal gratuita</h3>
+            <p>Válida de ${dia(c.recompensa_valida_de)} até ${dia(c.recompensa_valida_ate)}.
+            ${c.recompensa_valida_de > hoje() ? "Fica disponível a partir de amanhã." : "Marca pelo WhatsApp e diz que vais usar a recompensa."}</p>`;
+        return;
+    }
+    const sel = Number(c.selos), total = Number(c.selos_meta) || meta;
+    el.className = "cartao";
+    el.innerHTML = `<small>Cartão de fidelização</small><h3>${sel} de ${total} selos</h3>
+        <div class="selos" role="img" aria-label="${sel} selos em ${total}">${Array.from({ length: total }, (_, i) => `<span class="selo ${i < sel ? "cheio" : ""}">${i + 1}</span>`).join("")}</div>
+        <p>${c.recompensa_id ? "A tua recompensa anterior expirou. Começaste um novo cartão." : total - sel === 1 ? "Falta 1 selo para a tua manutenção gratuita!" : `Faltam ${total - sel} selos para a tua manutenção gratuita.`}</p>`;
+}
+
+const ESTADO_REC = { disponivel: ["Disponível", "t-rec"], utilizada: ["Utilizada", "t-ok"], expirada: ["Expirada", "t-no"] };
+function renderHistorico(visitas, recompensas) {
+    $("l-visitas").innerHTML = visitas.map(v => `<div class="item">
+        <div>${dia(v.data_hora)}${v.origem === "registo_anterior" ? " · Registo anterior" : ""}
+        <small>${esc((v.atendimento_servicos || []).map(s => s.nome).join(", ") || "Visita")}</small></div>
+        <div class="dir">${v.anulado ? '<span class="tag t-no">Anulada</span>' : `${v.gratuito ? "Gratuita" : eur(v.preco_total)}${v.selo_atribuido ? '<small>+1 selo</small>' : ""}`}</div></div>`).join("")
+        || '<p class="vazio-txt">Ainda não tens visitas registadas.</p>';
+    $("l-recompensas").innerHTML = recompensas.map(r => `<div class="item">
+        <div>Desbloqueada a ${dia(r.desbloqueada_em)}<small>Válida de ${dia(r.valido_de)} a ${dia(r.valido_ate)}${r.utilizada_em ? " · usada a " + dia(r.utilizada_em) : ""}</small></div>
+        <div class="dir"><span class="tag ${ESTADO_REC[r.estado][1]}">${ESTADO_REC[r.estado][0]}</span></div></div>`).join("")
+        || '<p class="vazio-txt">Ainda não desbloqueaste nenhuma recompensa.</p>';
+}
+
+function renderAvisos(lista) {
+    naoLidas = lista.filter(n => !n.lida).length;
+    $("badge").textContent = naoLidas; $("badge").hidden = !naoLidas;
+    $("l-avisos").innerHTML = lista.map(n => `<div class="item"><div><span class="${n.lida ? "" : "nova"}">${esc(n.titulo)}</span><small>${esc(n.mensagem)}</small></div>
+        <div class="dir"><small>${dia(n.criado_em)}</small></div></div>`).join("") || '<p class="vazio-txt">Ainda não tens notificações.</p>';
+}
+
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => {
+    document.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("ativa", x === b));
+    $("t-historico").hidden = b.dataset.t !== "historico";
+    $("t-avisos").hidden = b.dataset.t !== "avisos";
+    if (b.dataset.t === "avisos" && naoLidas) {
+        await db.from("notificacoes").update({ lida: true }).eq("lida", false);
+        naoLidas = 0; $("badge").hidden = true;
+    }
+});
+
+/* ---------- Como funciona? ---------- */
+$("como").onclick = () => {
+    const m = Number(defs.validade_recompensa_meses) || 1, i = Number(defs.meses_ate_inativa) || 3;
+    $("regras").innerHTML = `<h3>Como funciona?</h3><ul>
+        <li>Cada visita conta <b>1 selo</b>, mesmo que faças vários serviços nessa visita.</li>
+        <li>Com <b>${meta} selos</b> desbloqueias uma <b>manutenção normal gratuita</b>.</li>
+        <li>A recompensa é pessoal e intransmissível.</li>
+        <li>Fica válida a partir do dia seguinte ao desbloqueio e dura <b>${m} ${m === 1 ? "mês" : "meses"}</b>. Se cancelares ou faltares a uma marcação, a recompensa não se perde, desde que esteja dentro da validade.</li>
+        <li>Enquanto tiveres uma recompensa disponível, não recebes mais selos. Depois de a usares, começa um novo cartão.</li>
+        <li>Se a recompensa expirar sem ser usada, começas um novo cartão.</li>
+        <li>Se passarem ${i} meses sem visitas, a conta fica inativa, mas não perdes selos, recompensas nem histórico.</li></ul>
+        <button class="botao" id="fechar-regras">Percebi</button>`;
+    $("regras").showModal();
+    $("fechar-regras").onclick = () => $("regras").close();
+};
+
+/* ---------- Arranque ---------- */
+lerDefs();
+verificar();
+</script>
+</body>
+</html>
