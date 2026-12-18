@@ -715,7 +715,7 @@ async function abrirCliente(id) {
         const nova = prompt("Nova palavra-passe temporária para " + c.nome + " (mín. 6 caracteres):");
         if (!nova) return;
         const { error } = await db.rpc("definir_palavra_passe_cliente", { p_cliente: id, p_senha: nova });
-        $("rm-msg").textContent = error ? txtErro(error) : "Palavra-passe alterada. Diz-lha à cliente.";
+        $("rm-msg").textContent = error ? txtErro(error) : "Palavra-passe alterada. Diz-lha à cliente (ela pode mudá-la depois na área dela).";
     };
     $("rm-ok").onclick = async () => {
         const remover = !c.desativada;

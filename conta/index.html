@@ -124,7 +124,8 @@ dialog .botao { margin-top: 20px; }
                 <button type="submit" class="botao">Entrar</button>
                 <p class="aviso" id="e-msg" role="status"></p>
                 <div class="extra">
-                    <button type="button" class="link" id="ir-recuperar">Esqueci-me da palavra-passe</button>
+                    <span>Esqueceste-te da palavra-passe? A Rayra (ou alguém da equipa) repõe-ta.</span>
+                    <a class="wa" data-msg="Olá! Esqueci-me da palavra-passe da minha conta. Podes ajudar-me?" href="#" target="_blank" rel="noopener noreferrer">Pedir nova palavra-passe pelo WhatsApp</a>
                 </div>
             </form>
 
@@ -141,36 +142,6 @@ dialog .botao { margin-top: 20px; }
             <div class="extra">
                 Precisas de ajuda? <a class="wa" data-msg="Olá! Preciso de ajuda com a minha conta." href="#" target="_blank" rel="noopener noreferrer">Fala com a Rayra pelo WhatsApp</a>
             </div>
-        </div>
-    </section>
-
-    <!-- Recuperar palavra-passe -->
-    <section id="v-recuperar" hidden>
-        <div class="caixa">
-            <h2>Recuperar palavra-passe</h2>
-            <p class="sub">Indica o teu email e enviamos-te um link para escolheres uma palavra-passe nova.</p>
-            <form id="f-recuperar" novalidate>
-                <div class="campo"><label for="r-email">Email</label><input type="email" id="r-email" autocomplete="email"></div>
-                <button type="submit" class="botao">Enviar link</button>
-                <p class="aviso" id="r-msg" role="status"></p>
-            </form>
-            <div class="extra">
-                <button type="button" class="link" id="voltar-entrar">← Voltar a entrar</button>
-                <span>Não recebeste o email? <a class="wa" data-msg="Olá! Preciso de ajuda para recuperar a minha palavra-passe." href="#" target="_blank" rel="noopener noreferrer">Pede ajuda à Rayra pelo WhatsApp</a></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Nova palavra-passe (depois do link do email) -->
-    <section id="v-nova" hidden>
-        <div class="caixa">
-            <h2>Nova palavra-passe</h2>
-            <p class="sub">Escolhe a tua nova palavra-passe.</p>
-            <form id="f-nova" novalidate>
-                <div class="campo"><label for="n-senha">Nova palavra-passe (mínimo 6 caracteres)</label><input type="password" id="n-senha" autocomplete="new-password"></div>
-                <button type="submit" class="botao">Guardar</button>
-                <p class="aviso" id="n-msg" role="status"></p>
-            </form>
         </div>
     </section>
 
@@ -197,6 +168,13 @@ dialog .botao { margin-top: 20px; }
             <h3 class="sec">Recompensas</h3><div id="l-recompensas"></div>
         </div>
         <div id="t-avisos" hidden><div id="l-avisos"></div></div>
+
+        <h3 class="sec">A minha palavra-passe</h3>
+        <form id="f-senha" novalidate style="max-width:360px">
+            <div class="campo"><label for="s-nova">Nova palavra-passe (mínimo 6 caracteres)</label><input type="password" id="s-nova" autocomplete="new-password"></div>
+            <button type="submit" class="botao vazio">Alterar palavra-passe</button>
+            <p class="aviso" id="s-msg" role="status"></p>
+        </form>
     </section>
 </main>
 
@@ -215,7 +193,7 @@ const dia = d => new Date(String(d).length === 10 ? d + "T12:00:00" : d).toLocal
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 const msg = (id, texto, ok) => { const e = $(id); e.textContent = texto || ""; e.className = "aviso" + (ok ? " ok" : ""); };
 
-const VISTAS = ["entrar", "recuperar", "nova", "conta"];
+const VISTAS = ["entrar", "conta"];
 function vista(v) {
     VISTAS.forEach(x => $("v-" + x).hidden = x !== v);
     $("btn-sair").hidden = v !== "conta";
@@ -244,8 +222,6 @@ function separador(entrar) {
 }
 $("t-entrar").onclick = () => separador(true);
 $("t-criar").onclick = () => separador(false);
-$("ir-recuperar").onclick = () => { msg("r-msg", ""); vista("recuperar"); };
-$("voltar-entrar").onclick = () => vista("entrar");
 
 $("f-entrar").addEventListener("submit", async e => {
     e.preventDefault();
@@ -286,30 +262,14 @@ $("f-criar").addEventListener("submit", async e => {
     msg("e-msg", "Conta criada! Enviámos-te um email para confirmares o endereço. Depois é só entrar.", true);
 });
 
-$("f-recuperar").addEventListener("submit", async e => {
+$("f-senha").addEventListener("submit", async e => {
     e.preventDefault();
-    const email = $("r-email").value.trim();
-    msg("r-msg", "");
-    if (!email) { msg("r-msg", "Indica o teu email."); return; }
-    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-    if (error) { msg("r-msg", /rate/i.test(error.message) ? "Foram feitos demasiados pedidos. Tenta de novo daqui a pouco." : error.message); return; }
-    msg("r-msg", "Se este email tiver conta, vais receber um link dentro de instantes.", true);
-});
-
-let emRecuperacao = location.hash.includes("type=recovery");
-db.auth.onAuthStateChange(evento => {
-    if (evento === "PASSWORD_RECOVERY") { emRecuperacao = true; setTimeout(() => vista("nova"), 0); }
-});
-
-$("f-nova").addEventListener("submit", async e => {
-    e.preventDefault();
-    msg("n-msg", "");
-    if ($("n-senha").value.length < 6) { msg("n-msg", "A palavra-passe precisa de pelo menos 6 caracteres."); return; }
-    const { error } = await db.auth.updateUser({ password: $("n-senha").value });
-    if (error) { msg("n-msg", error.message); return; }
-    emRecuperacao = false;
-    history.replaceState(null, "", location.pathname);
-    verificar();
+    msg("s-msg", "");
+    if ($("s-nova").value.length < 6) { msg("s-msg", "A palavra-passe precisa de pelo menos 6 caracteres."); return; }
+    const { error } = await db.auth.updateUser({ password: $("s-nova").value });
+    if (error) { msg("s-msg", error.message); return; }
+    $("s-nova").value = "";
+    msg("s-msg", "Palavra-passe alterada.", true);
 });
 
 $("btn-sair").onclick = async () => { await db.auth.signOut(); vista("entrar"); };
@@ -318,7 +278,6 @@ $("btn-sair").onclick = async () => { await db.auth.signOut(); vista("entrar"); 
 async function verificar() {
     const { data: { session } } = await db.auth.getSession();
     if (!session) { vista("entrar"); return; }
-    if (emRecuperacao) { vista("nova"); return; }
 
     const { data: p, error } = await db.from("profiles").select("nome, role, desativada").eq("id", session.user.id).single();
     const recusar = async t => { await db.auth.signOut(); vista("entrar"); separador(true); msg("e-msg", t); };
